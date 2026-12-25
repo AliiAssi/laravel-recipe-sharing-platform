@@ -40,8 +40,7 @@ class UserController extends Controller
      */
     public function show(string $id)
     {
-        //
-        $user = User::find($id);
+        $user = User::findOrFail($id);
         $userHimSelf = $user;
         return view('profile' , compact('userHimSelf'));
     }
@@ -51,8 +50,9 @@ class UserController extends Controller
      */
     public function edit(string $id)
     {
-        //
-        $user = User::find($id);
+        abort_unless(auth()->id() == $id, 403);
+
+        $user = User::findOrFail($id);
         return view('edit_profile' , compact('user'));
     }
 
@@ -99,6 +99,8 @@ class UserController extends Controller
             'old' =>"required",
             "new" =>"required"
         ]);
+        abort_unless(auth()->id() == $id, 403);
+
         // Retrieve the user by ID
         $user = User::findOrFail($id);
 
