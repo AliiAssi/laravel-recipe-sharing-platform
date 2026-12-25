@@ -31,6 +31,6 @@ class NewRecipeNotification extends Notification implements ShouldQueue
 
         return (new MailMessage)
             ->subject('New Recipe Added')
-            ->line('A new recipe has been added: ' . $this->recipe->title);
+            ->line('A new recipe has been added: ' . $this->recipe->name);
     }
 }
