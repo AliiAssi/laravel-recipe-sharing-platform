@@ -7,9 +7,7 @@ use App\Http\Controllers\RatingController;
 use App\Http\Controllers\RecipeController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\UserController;
-use App\Models\Recipe;
-use App\Models\User;
-use App\Notifications\NewRecipeNotification;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('/')->group(function(){
@@ -69,19 +67,4 @@ Route::prefix('/review')->middleware('auth')->group(function (){
 });
 
 
-//route for testing the custom mail notification 
-Route::get('/mailing' , function(){
-    $recipe = Recipe::first(); // Get the first recipe for demonstration
-
-    Notification::send(User::all() , new NewRecipeNotification($recipe));
-});
-
-
 Auth::routes();
-
-
-/*
-Everything is set up and functioning as expected, except for the user notification feature. I haven't figured out why it's not working yet.
-
-I will submit the project to you now. Thank you for your assistance. I'm open to any guidance on how to implement email notifications for users.
-*/
