@@ -1,81 +1,52 @@
-# 🍲 Laravel Recipe Sharing Platform
+# Recipe sharing platform
 
-✨ Welcome to `laravel-recipe-sharing-platform`! ✨
+A website where people share recipes, built with Laravel 11, Blade and Bootstrap.
 
-This is a Laravel-based web application designed for sharing and discovering delicious recipes. 🍜🍰
+## What it does
 
----
+**Anyone can:**
 
-## 🚀 Getting Started
+- browse all recipes, and see the top rated ones
+- search by ingredient, category, cuisine, cooking time and difficulty
+- read reviews
 
-To get this project up and running on your local machine, follow these steps:
+**With an account, you can also:**
 
-1.  **Clone the repository:**
-    ```bash
-    git clone https://github.com/AliiAssi/laravel-recipe-sharing-platform.git
-    ```
-2.  **Install PHP dependencies:**
-    ```bash
-    composer install
-    ```
-3.  **Set up your environment file:**
-    ```bash
-    cp .env.example .env
-    ```
-    Then, configure your database and other settings in the newly created `.env` file.
-4.  **Generate application key:**
-    ```bash
-    php artisan key:generate
-    ```
-5.  **Run database migrations:**
-    ```bash
-    php artisan migrate
-    ```
-6.  **Seed the database (optional, for demo data):**
-    ```bash
-    php artisan db:seed
-    ```
-7.  **Start the local development server:**
-    ```bash
-    php artisan serve
-    ```
+- add recipes with a photo, and edit or delete your own
+- save favorites
+- rate and review recipes
+- add categories
+- edit your profile and change your password
 
----
+Everyone gets an email when a new recipe is added. Emails are sent by a background worker, so a slow mail server never holds up the page.
 
-## 🛠️ Built With
+## Run it
 
-* **PHP** 🐘 - The primary language for this platform.
-* **Laravel** - The web application framework used.
-* **JavaScript** & **JSON** - For front-end interactivity and data handling.
-* **XML** - Potentially for configuration or data exchange.
+You need PHP 8.2, Composer and Node.js.
 
----
+```bash
+git clone https://github.com/AliiAssi/laravel-recipe-sharing-platform.git
+cd laravel-recipe-sharing-platform
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate --seed
+npm run build
+php artisan serve
+```
 
-## 💡 Key Features & Usage
+Then open http://localhost:8000. The default database is SQLite, so there is nothing to set up. Say yes if `migrate` offers to create the file.
 
-This platform offers core functionalities for managing recipes and user interactions:
+The seed adds one account: `test@example.com`, with the password `abc123`. Add a category first, then your first recipe.
 
-* **User Authentication** 🔐: Handles user registration, login, and password management.
-* **Recipe Management** 🍲: Provides comprehensive CRUD operations for recipes (create, view, edit, delete), and includes notifications for new recipes.
-* **Category Management** 🏷️: Allows for adding, viewing, editing, and deleting recipe categories.
-* **Favorites** ❤️: Manages users' favorite recipes.
-* **Ratings** ⭐: Handles recipe ratings, including viewing average ratings and individual ratings.
-* **Reviews** ✍️: Enables users to add and manage reviews for recipes.
-* **User Profiles** 👤: Manages user profiles, including viewing, editing, and privacy settings.
-* **Notifications** 🔔: Sends notifications when new recipes are added.
+**Emails:** run `php artisan queue:work` in a second terminal, or they stay in the queue. By default they are written to `storage/logs/laravel.log`. To really send them, change the `MAIL_` settings in `.env`.
 
----
+## Where things are
 
-## 🤝 Contributing
-
-We welcome contributions to make this recipe-sharing platform even better! If you'd like to contribute, please follow these guidelines:
-
-1.  Fork the repository.
-2.  Create a new branch for your feature or bug fix.
-3.  Make your changes and ensure they adhere to the project's coding standards.
-4.  Write clear and concise commit messages.
-5.  Submit a pull request with a detailed description of your changes.
-
----
-
-Enjoy sharing your culinary creations! 👨‍🍳👩‍🍳
+| Path | What it is |
+|---|---|
+| `app/Http/Controllers` | Recipes, ratings, reviews, favorites, categories and profiles |
+| `app/Notifications/NewRecipeNotification.php` | The new recipe email |
+| `database/migrations` | The database tables |
+| `resources/views` | The Blade pages |
